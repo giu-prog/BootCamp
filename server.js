@@ -12,6 +12,7 @@ const {
   updateRoomStatus,
 } = require('./rooms');
 const { createClient, listClients } = require('./clients');
+const reservationsRouter = require('./reservations-routes');
 
 const app = express();
 const PORT = 3000;
@@ -226,6 +227,7 @@ app.post('/clients', requireRole('admin', 'receptionist'), (req, res) => {
   }
 });
 
+app.use('/reservations', requireRole('admin', 'receptionist'), reservationsRouter);
 app.listen(PORT, () => {
   console.log(`Serveur lancé sur http://localhost:${PORT}`);
 });

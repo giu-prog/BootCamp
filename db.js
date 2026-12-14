@@ -39,4 +39,21 @@ db.exec(`
   )
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS reservations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER NOT NULL REFERENCES clients(id),
+    room_id INTEGER NOT NULL REFERENCES rooms(id),
+    check_in_date TEXT NOT NULL,
+    check_out_date TEXT NOT NULL,
+    guests INTEGER NOT NULL CHECK (guests >= 1),
+    status TEXT NOT NULL DEFAULT 'confirmed'
+      CHECK (status IN ('confirmed', 'checked_in', 'checked_out', 'cancelled')),
+    cancel_reason TEXT,
+    created_by INTEGER NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (check_out_date > check_in_date)
+  )
+`);
+
 module.exports = { db };
