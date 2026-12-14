@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Chambres</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <nav id="nav"></nav>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Chambres</h1>
+    <p id="message" class="message" role="alert"></p>
+
+    <section id="rooms-section" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Type</th>
+            <th>Capacité</th>
+            <th>Prix par nuit</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="rooms-body"></tbody>
+      </table>
+    </section>
+
+    <section id="room-form-section" hidden>
+      <h2>Ajouter une chambre</h2>
+      <form id="room-form" class="inline-form">
+        <div>
+          <label for="number">Numéro</label>
+          <input id="number" name="number" required>
+        </div>
+        <div>
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="single">Simple</option>
+            <option value="double">Double</option>
+            <option value="suite">Suite</option>
+          </select>
+        </div>
+        <div>
+          <label for="capacity">Capacité</label>
+          <input id="capacity" name="capacity" type="number" min="1" value="2" required>
+        </div>
+        <div>
+          <label for="price">Prix par nuit (€)</label>
+          <input id="price" name="price" type="number" min="0" step="0.01" required>
+        </div>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section id="cleaning-section" hidden>
+      <h2>Chambres à nettoyer</h2>
+      <div id="clean-list"></div>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="rooms.js"></script>
+</body>
+</html>

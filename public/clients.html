@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Clients</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <nav id="nav"></nav>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Clients</h1>
+    <p id="message" class="message" role="alert"></p>
+
+    <section>
+      <h2>Ajouter un client</h2>
+      <form id="client-form" class="inline-form">
+        <div>
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" name="fullName" required>
+        </div>
+        <div>
+          <label for="email">Email (facultatif)</label>
+          <input id="email" name="email" type="email">
+        </div>
+        <div>
+          <label for="phone">Téléphone (facultatif)</label>
+          <input id="phone" name="phone">
+        </div>
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Liste des clients</h2>
+      <label for="search">Rechercher (nom, email ou téléphone)</label>
+      <input id="search" type="search" placeholder="Tapez pour filtrer...">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Créé le</th>
+          </tr>
+        </thead>
+        <tbody id="clients-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="clients.js"></script>
+</body>
+</html>
