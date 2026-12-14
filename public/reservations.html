@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Réservations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <nav id="nav"></nav>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Réservations</h1>
+    <p id="message" class="message" role="alert"></p>
+
+    <section>
+      <h2>Nouvelle réservation</h2>
+      <form id="reservation-form" class="inline-form">
+        <div>
+          <label for="client-select">Client</label>
+          <select id="client-select" name="client"></select>
+        </div>
+        <div>
+          <label for="room-select">Chambre</label>
+          <select id="room-select" name="room"></select>
+        </div>
+        <div>
+          <label for="checkIn">Arrivée</label>
+          <input id="checkIn" name="checkIn" type="date" required>
+        </div>
+        <div>
+          <label for="checkOut">Départ</label>
+          <input id="checkOut" name="checkOut" type="date" required>
+        </div>
+        <div>
+          <label for="guests">Personnes</label>
+          <input id="guests" name="guests" type="number" min="1" value="1" required>
+        </div>
+        <button type="submit">Réserver</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Toutes les réservations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Chambre</th>
+            <th>Arrivée</th>
+            <th>Départ</th>
+            <th>Pers.</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reservations-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="reservations.js"></script>
+</body>
+</html>

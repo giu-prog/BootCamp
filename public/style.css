@@ -198,3 +198,37 @@ select {
 .clean-item button {
   margin-top: 0;
 }
+.badge.confirmed {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge.checked_in {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.checked_out {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.badge.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+td button {
+  margin-top: 0;
+  margin-right: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+button.danger {
+  background: #b91c1c;
+}
+
+button.danger:hover {
+  background: #991b1b;
+}
