@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Journal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <nav id="nav"></nav>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Journal d'activité</h1>
+    <p id="message" class="message" role="alert"></p>
+
+    <label for="limit">Nombre de lignes affichées</label>
+    <select id="limit">
+      <option value="25">25</option>
+      <option value="50" selected>50</option>
+      <option value="100">100</option>
+      <option value="200">200</option>
+    </select>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date et heure</th>
+          <th>Utilisateur</th>
+          <th>Action</th>
+          <th>Détail</th>
+        </tr>
+      </thead>
+      <tbody id="audit-body"></tbody>
+    </table>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="audit.js"></script>
+</body>
+</html>

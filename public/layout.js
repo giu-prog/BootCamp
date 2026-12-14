@@ -9,6 +9,8 @@ const NAV_LINKS = [
   { href: '/rooms.html', label: 'Chambres', roles: ['admin', 'receptionist', 'housekeeping'] },
   { href: '/clients.html', label: 'Clients', roles: ['admin', 'receptionist'] },
   { href: '/reservations.html', label: 'Réservations', roles: ['admin', 'receptionist'] },
+  { href: '/users.html', label: 'Personnel', roles: ['admin'] },
+  { href: '/audit.html', label: 'Journal', roles: ['admin'] },
 ];
 
 function el(tag, text = '', className = '') {

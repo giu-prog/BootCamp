@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Personnel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <nav id="nav"></nav>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1>Personnel</h1>
+    <p id="message" class="message" role="alert"></p>
+
+    <section>
+      <h2>Créer un compte</h2>
+      <form id="user-form" class="inline-form">
+        <div>
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" name="fullName" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div>
+          <label for="password">Mot de passe (8 caractères min.)</label>
+          <input id="password" name="password" type="password" minlength="8" required autocomplete="new-password">
+        </div>
+        <div>
+          <label for="role">Rôle</label>
+          <select id="role" name="role">
+            <option value="receptionist">Réceptionniste</option>
+            <option value="housekeeping">Gouvernante</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <button type="submit">Créer</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Comptes existants</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th>Créé le</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="users.js"></script>
+</body>
+</html>

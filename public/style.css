@@ -232,3 +232,17 @@ button.danger {
 button.danger:hover {
   background: #991b1b;
 }
+.badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge.inactive {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+#limit {
+  width: auto;
+  margin-bottom: 1rem;
+}

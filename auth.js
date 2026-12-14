@@ -34,4 +34,17 @@ function listUsers() {
     .all();
 }
 
-module.exports = { createUser, verifyCredentials, listUsers };
+function getUserById(id) {
+  return db
+    .prepare('SELECT id, email, full_name, role, is_active FROM users WHERE id = ?')
+    .get(id);
+}
+
+function setUserActive(id, isActive) {
+  const result = db
+    .prepare('UPDATE users SET is_active = ? WHERE id = ?')
+    .run(isActive ? 1 : 0, id);
+  return result.changes === 1;
+}
+
+module.exports = { createUser, verifyCredentials, listUsers, getUserById, setUserActive };

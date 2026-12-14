@@ -10,7 +10,13 @@ const express = require('express');
 const session = require('express-session');
 const { rateLimit } = require('express-rate-limit');
 require('./db');
-const { createUser, verifyCredentials, listUsers } = require('./auth');
+const {
+  createUser,
+  verifyCredentials,
+  listUsers,
+  getUserById,
+  setUserActive,
+} = require('./auth');
 const {
   ROOM_TYPES,
   ROOM_STATUSES,
@@ -45,6 +51,29 @@ app.use(
     },
   })
 );
+
+app.use((req, res, next) => {
+  const sessionUser = req.session.user;
+  if (!sessionUser || ['/login', '/logout'].includes(req.path)) {
+    return next();
+  }
+
+  const current = getUserById(sessionUser.id);
+  if (!current || current.is_active !== 1) {
+    return req.session.destroy(() => {
+      res.clearCookie('sid');
+      res.status(401).json({ error: 'Compte désactivé ou introuvable' });
+    });
+  }
+
+  req.session.user = {
+    id: current.id,
+    email: current.email,
+    fullName: current.full_name,
+    role: current.role,
+  };
+  next();
+});
 
 app.use(auditMiddleware);
 
@@ -148,6 +177,26 @@ app.post('/admin/users', requireRole('admin'), async (req, res) => {
     }
     res.status(500).json({ error: 'Erreur serveur' });
   }
+});
+
+app.patch('/admin/users/:id/active', requireRole('admin'), (req, res) => {
+  const id = Number(req.params.id);
+  const { isActive } = req.body ?? {};
+
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ error: 'Identifiant invalide' });
+  }
+  if (typeof isActive !== 'boolean') {
+    return res.status(400).json({ error: 'isActive doit être true ou false' });
+  }
+  if (id === req.session.user.id) {
+    return res.status(400).json({ error: 'Vous ne pouvez pas modifier votre propre compte' });
+  }
+  if (!setUserActive(id, isActive)) {
+    return res.status(404).json({ error: 'Utilisateur introuvable' });
+  }
+
+  res.json({ message: isActive ? 'Compte réactivé' : 'Compte désactivé' });
 });
 
 app.get('/admin/audit', requireRole('admin'), (req, res) => {
