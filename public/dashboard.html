@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hôtel - Tableau de bord</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gestion de l'hôtel</strong>
+    <div>
+      <span id="user-info"></span>
+      <button id="logout-button" class="secondary">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1 id="welcome"></h1>
+    <p id="error" class="message" role="alert"></p>
+
+    <section id="stats-section" hidden>
+      <h2>Vue d'ensemble</h2>
+      <div id="stats" class="grid"></div>
+    </section>
+
+    <section id="other-section" hidden>
+      <p>Vos écrans de travail arrivent aux prochaines étapes.</p>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

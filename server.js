@@ -1,5 +1,14 @@
+require('dotenv').config();
+
+if (!process.env.SESSION_SECRET) {
+  console.error('SESSION_SECRET manquant : crée le fichier .env (voir étape 10).');
+  process.exit(1);
+}
+
+const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const { rateLimit } = require('express-rate-limit');
 require('./db');
 const { createUser, verifyCredentials, listUsers } = require('./auth');
 const {
@@ -13,17 +22,20 @@ const {
 } = require('./rooms');
 const { createClient, listClients } = require('./clients');
 const reservationsRouter = require('./reservations-routes');
+const { auditMiddleware, listAuditLog } = require('./audit');
+const { getStats } = require('./stats');
 
 const app = express();
 const PORT = 3000;
 const ROLES = ['admin', 'receptionist', 'housekeeping'];
 
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(
   session({
     name: 'sid',
-    secret: 'change-moi-plus-tard',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -33,6 +45,15 @@ app.use(
     },
   })
 );
+
+app.use(auditMiddleware);
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  message: { error: 'Trop de tentatives échouées, réessayez dans 15 minutes' },
+});
 
 function requireAuth(req, res, next) {
   if (!req.session.user) {
@@ -57,11 +78,7 @@ function optionalText(value) {
   return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
-app.get('/', (req, res) => {
-  res.send('Bonjour, le serveur de l\'hôtel fonctionne !');
-});
-
-app.post('/login', async (req, res) => {
+app.post('/login', loginLimiter, async (req, res) => {
   const { email, password } = req.body ?? {};
 
   if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
@@ -131,6 +148,15 @@ app.post('/admin/users', requireRole('admin'), async (req, res) => {
     }
     res.status(500).json({ error: 'Erreur serveur' });
   }
+});
+
+app.get('/admin/audit', requireRole('admin'), (req, res) => {
+  const limit = Math.min(Number(req.query.limit) || 50, 200);
+  res.json({ log: listAuditLog(limit) });
+});
+
+app.get('/admin/stats', requireRole('admin'), (req, res) => {
+  res.json({ stats: getStats() });
 });
 
 app.get('/rooms', requireRole('admin', 'receptionist'), (req, res) => {
@@ -228,6 +254,7 @@ app.post('/clients', requireRole('admin', 'receptionist'), (req, res) => {
 });
 
 app.use('/reservations', requireRole('admin', 'receptionist'), reservationsRouter);
+
 app.listen(PORT, () => {
   console.log(`Serveur lancé sur http://localhost:${PORT}`);
 });
