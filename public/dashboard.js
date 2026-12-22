@@ -22,6 +22,30 @@ function showStats(stats) {
   }
 }
 
+function setupBriefing() {
+  const button = document.getElementById('briefing-button');
+  const result = document.getElementById('briefing-result');
+
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    button.textContent = 'Génération en cours...';
+    result.textContent = '';
+    showMessage('');
+
+    try {
+      const data = await api('/ai/briefing', 'POST');
+      result.textContent = data.briefing;
+    } catch (err) {
+      showMessage(err.message);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Générer le briefing';
+    }
+  });
+
+  document.getElementById('briefing-section').hidden = false;
+}
+
 async function start() {
   const user = await initPage(['admin', 'receptionist', 'housekeeping']);
   if (!user) {
@@ -40,6 +64,10 @@ async function start() {
     }
   } else {
     document.getElementById('other-section').hidden = false;
+  }
+
+  if (user.role === 'admin' || user.role === 'receptionist') {
+    setupBriefing();
   }
 }
 

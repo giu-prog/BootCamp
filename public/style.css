@@ -246,3 +246,14 @@ button.danger:hover {
   width: auto;
   margin-bottom: 1rem;
 }
+.briefing {
+  white-space: pre-wrap;
+  margin-top: 1rem;
+}
+
+.briefing:not(:empty) {
+  background: white;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}

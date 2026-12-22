@@ -28,6 +28,7 @@ const {
 } = require('./rooms');
 const { createClient, listClients } = require('./clients');
 const reservationsRouter = require('./reservations-routes');
+const aiRouter = require('./ai-routes');
 const { auditMiddleware, listAuditLog } = require('./audit');
 const { getStats } = require('./stats');
 
@@ -303,6 +304,7 @@ app.post('/clients', requireRole('admin', 'receptionist'), (req, res) => {
 });
 
 app.use('/reservations', requireRole('admin', 'receptionist'), reservationsRouter);
+app.use('/ai', requireRole('admin', 'receptionist'), aiRouter);
 
 app.listen(PORT, () => {
   console.log(`Serveur lancé sur http://localhost:${PORT}`);

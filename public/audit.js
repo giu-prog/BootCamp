@@ -10,6 +10,7 @@ const ACTION_RULES = [
   { method: 'PATCH', pattern: /^\/reservations\/\d+\/cancel$/, text: 'Annulation d\'une réservation' },
   { method: 'POST', pattern: /^\/admin\/users$/, text: 'Création d\'un compte' },
   { method: 'PATCH', pattern: /^\/admin\/users\/\d+\/active$/, text: 'Activation ou désactivation d\'un compte' },
+  { method: 'POST', pattern: /^\/ai\/briefing$/, text: 'Briefing IA généré' },
 ];
 
 function describeAction(method, path) {
